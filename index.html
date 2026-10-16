@@ -3,9 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <title>Тест веб-пушей</title>
+    <script src="https://pxl-pz69gr78pumdh8my.dev.altcraft.com/ak_container.js?id=M3w2" ></script>
 </head>
 <body>
     <h1>Тестирование Push-уведомлений</h1>
     <p>Проверяем подписку на уведомления через Altcraft.</p>
+    <button id="init_sub">Подписаться на уведомления</button>
+<script>
+    document.getElementById('init_sub').addEventListener('click', function() {
+        try {
+            const akPush = new AKPush();
+            akPush.initSubscription()
+        }
+        catch (e) {
+            console.log(e);
+        }
+    });
+</script>
 </body>
 </html>

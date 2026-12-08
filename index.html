@@ -1,26 +1,274 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- START OF ALTCRAFT PIXEL CODE !-->
-      <script type="text/javascript">
-      !function(){var e={url:"https://pxl.demo.altcraft.com/pixel?k=4jtMs0znxJANAhZCbf3BcL5M3pXm1%2BgUbmjAHAFAb41axZT5IQLfp91HVEW46hhg&s=5U9gcjWe6u4%3D",goals:"visit_main_page",value:parseFloat("0"),timeout:parseInt("5000"),after_scroll:JSON.parse("false"),auto_load:JSON.parse("true")},o=function(o,t,n,a){var d=[].concat(o).map(function(e){return encodeURIComponent(e)}).join(","),c=encodeURIComponent(String(t||0)),i=encodeURIComponent(n.matching_mode||""),r=encodeURIComponent(n.db_id||0),u=encodeURIComponent(JSON.stringify(n.match||{})),l=encodeURIComponent(JSON.stringify(n.update||{}));setTimeout(function(){(new Image).src=[e.url,"goals="+d,"value="+c,"db_id="+r,"mmode="+i,"match="+u,"update="+l].join("&")},a)},t=!1,n=function(){t||(t=!0,e.after_scroll?document.addEventListener("scroll",function(){(window.pageYOffset||document.documentElement.scrollTop>0)&&o(e.goals,e.value,{},e.timeout)},{once: true}):e.auto_load&&o(e.goals,e.value,{},e.timeout))};"complete"===document.readyState||"interactive"===document.readyState?n():window.addEventListener("load",n);window.ak_pixel_push=function(e,t,n,a,d,c){var i=[];Array.isArray(e)?i=e:i[0]=e,o(i,t,{match:n,update:a,matching_mode:d,db_id:c},0)}}();
-      </script>
-      <!-- END OF ALTCRAFT PIXEL CODE !-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог книг</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f5f6f8;
+            color: #172033;
+        }
+
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e3e7ed;
+        }
+
+        .header-inner, main {
+            max-width: 1080px;
+            margin: auto;
+            padding: 24px;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 750;
+            letter-spacing: -0.5px;
+        }
+
+        .nav {
+            color: #596579;
+            font-size: 14px;
+        }
+
+        main {
+            padding-top: 52px;
+            padding-bottom: 60px;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 36px;
+            letter-spacing: -1px;
+        }
+
+        .intro {
+            margin: 0 0 30px;
+            color: #596579;
+        }
+
+        .product {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 48px;
+            align-items: center;
+            padding: 32px;
+            border: 1px solid #e3e7ed;
+            border-radius: 20px;
+            background: #fff;
+        }
+
+        .product-image {
+            min-height: 340px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: #e7edf6;
+            padding: 32px;
+        }
+
+        .book {
+            width: min(185px, 100%);
+            aspect-ratio: 2 / 3;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px 17px 20px 23px;
+            background: #234879;
+            color: white;
+            border-left: 8px solid #173454;
+            border-radius: 3px 7px 7px 3px;
+            box-shadow:
+                7px 7px 0 #f7f8fa,
+                8px 8px 0 #b8c2ce,
+                12px 20px 25px #283b5533;
+        }
+
+        .book small {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+        }
+
+        .book strong {
+            font-size: 26px;
+            line-height: 1.13;
+            letter-spacing: -0.8px;
+        }
+
+        .book-art {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .category {
+            color: #596579;
+            font-size: 14px;
+            margin: 0 0 12px;
+        }
+
+        h2 {
+            font-size: 30px;
+            line-height: 1.2;
+            margin: 0 0 14px;
+            letter-spacing: -0.6px;
+        }
+
+        .description {
+            color: #596579;
+            line-height: 1.65;
+            margin: 0 0 24px;
+        }
+
+        .price {
+            font-size: 32px;
+            font-weight: 750;
+            margin: 0 0 20px;
+        }
+
+        button {
+            appearance: none;
+            border: 0;
+            border-radius: 10px;
+            background: #245cda;
+            color: white;
+            padding: 15px 24px;
+            font: inherit;
+            font-weight: 650;
+            cursor: pointer;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        button:hover {
+            background: #194dc2;
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        button:focus-visible {
+            outline: 3px solid #183b91;
+            outline-offset: 4px;
+        }
+
+        footer {
+            text-align: center;
+            color: #596579;
+            font-size: 13px;
+            padding: 12px 24px 32px;
+        }
+
+        @media (max-width: 680px) {
+            main {
+                padding-top: 30px;
+            }
+
+            .product {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                padding: 20px;
+            }
+
+            .product-image {
+                min-height: 290px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            h2 {
+                font-size: 25px;
+            }
+
+            button {
+                max-width: none;
+            }
+        }
+    </style>
+
+    <!-- Здесь размещаем JavaScript-код пикселя Altcraft. -->
+
 </head>
+
 <body>
-    <h1>Тестирование Push-уведомлений</h1>
-    <p>Проверяем подписку на уведомления через Altcraft.</p>
-    <button id="init_sub">Подписаться на уведомления</button>
-<script>
-    document.getElementById('init_sub').addEventListener('click', function() {
-        try {
-            const akPush = new AKPush();
-            akPush.initSubscription()
-        }
-        catch (e) {
-            console.log(e);
-        }
-    });
-</script>
+
+    <header>
+        <div class="header-inner">
+            <div class="brand">Книжная полка</div>
+            <div class="nav">Каталог</div>
+        </div>
+    </header>
+
+    <main>
+        <h1>Каталог</h1>
+        <p class="intro">Книги о дизайне и творчестве</p>
+
+        <article class="product">
+
+            <div class="product-image">
+                <div class="book" role="img" aria-label="Обложка книги «Дизайн на каждый день»">
+
+                    <small>Дизайн и творчество</small>
+
+                    <strong>
+                        Дизайн<br>
+                        на каждый<br>
+                        день
+                    </strong>
+
+                    <svg class="book-art" viewBox="0 0 140 70" aria-hidden="true">
+                        <circle cx="35" cy="35" r="29" fill="#9fbfe8"/>
+                        <rect x="53" y="6" width="58" height="58" rx="8" fill="#eac58b"/>
+                        <path d="M94 64 L123 6 L140 64 Z" fill="#fff"/>
+                    </svg>
+
+                </div>
+            </div>
+
+            <div class="product-info">
+
+                <p class="category">Книги · Дизайн</p>
+
+                <h2>Дизайн на каждый день</h2>
+
+                <p class="description">
+                    Книга о композиции, цвете и визуальном мышлении.
+                    Для тех, кто хочет лучше понимать дизайн и
+                    применять его принципы в повседневной жизни.
+                </p>
+
+                <p class="price">1 490 ₽</p>
+
+                <!-- В ходе урока добавляем к кнопке атрибут onclick. -->
+
+                <button>Добавить в корзину</button>
+
+            </div>
+
+        </article>
+    </main>
+
+    <footer>Учебный интернет-магазин</footer>
+
 </body>
 </html>

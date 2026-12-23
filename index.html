@@ -1,290 +1,495 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <script>
-    (function (window, document, dataLayerName, containerID) {
-        window[dataLayerName] = window[dataLayerName] || [];
-        window[dataLayerName].push({ 'start': new Date().getTime(), event: 'actm-js' });
-        var firstScript = document.getElementsByTagName('script')[0];
-        var script = document.createElement('script');
-        var dl = dataLayerName !== 'acDataLayer' ? '&l=' + dataLayerName : '';
-        script.async = true;
-        script.src = 'https://pxl.demo.altcraft.com/actm/js/actm.js?id=' + containerID + dl;
-        script.type = 'module';
-        if (firstScript && firstScript.parentNode) {
-            firstScript.parentNode.insertBefore(script, firstScript);
-        }
-    }(window, document, 'acDataLayer', 'ATM-4ErAWr6BJC3w_ozSG'));
-</script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Каталог книг</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nord — товары для дома</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+  <!-- Вставьте код контейнера Altcraft сюда -->
 
-        body {
-            margin: 0;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            background: #f5f6f8;
-            color: #172033;
-        }
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-        header {
-            background: #fff;
-            border-bottom: 1px solid #e3e7ed;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        .header-inner, main {
-            max-width: 1080px;
-            margin: auto;
-            padding: 24px;
-        }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #242824;
+      background: #f7f8f5;
+      line-height: 1.6;
+    }
 
-        .header-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
 
-        .brand {
-            font-size: 22px;
-            font-weight: 750;
-            letter-spacing: -0.5px;
-        }
+    header {
+      background: #fff;
+      border-bottom: 1px solid #e4e7e1;
+      padding: 24px 0;
+    }
 
-        .nav {
-            color: #596579;
-            font-size: 14px;
-        }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
 
-        main {
-            padding-top: 52px;
-            padding-bottom: 60px;
-        }
+    .logo {
+      font-size: 30px;
+      font-weight: bold;
+      letter-spacing: 5px;
+    }
 
-        h1 {
-            margin: 0 0 8px;
-            font-size: 36px;
-            letter-spacing: -1px;
-        }
+    nav {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
 
-        .intro {
-            margin: 0 0 30px;
-            color: #596579;
-        }
+    nav a {
+      color: #242824;
+      text-decoration: none;
+    }
 
-        .product {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            gap: 48px;
-            align-items: center;
-            padding: 32px;
-            border: 1px solid #e3e7ed;
-            border-radius: 20px;
-            background: #fff;
-        }
+    nav a:hover {
+      color: #527b53;
+    }
 
-        .product-image {
-            min-height: 340px;
-            display: grid;
-            place-items: center;
-            border-radius: 12px;
-            background: #e7edf6;
-            padding: 32px;
-        }
+    .hero {
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(120deg, #dfe9dc, #eef1e6);
+    }
 
-        .book {
-            width: min(185px, 100%);
-            aspect-ratio: 2 / 3;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 20px 17px 20px 23px;
-            background: #234879;
-            color: white;
-            border-left: 8px solid #173454;
-            border-radius: 3px 7px 7px 3px;
-            box-shadow:
-                7px 7px 0 #f7f8fa,
-                8px 8px 0 #b8c2ce,
-                12px 20px 25px #283b5533;
-        }
+    .hero-content {
+      width: 100%;
+      padding-top: 80px;
+      padding-bottom: 80px;
+    }
 
-        .book small {
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 1.4px;
-        }
+    h1 {
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: 1.1;
+      max-width: 750px;
+      margin: 0 0 24px;
+      letter-spacing: -2px;
+    }
 
-        .book strong {
-            font-size: 26px;
-            line-height: 1.13;
-            letter-spacing: -0.8px;
-        }
+    h2 {
+      font-size: 38px;
+      line-height: 1.2;
+      margin: 0 0 20px;
+    }
 
-        .book-art {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
+    .hero p {
+      max-width: 540px;
+      font-size: 20px;
+      color: #556253;
+      margin-bottom: 36px;
+    }
 
-        .category {
-            color: #596579;
-            font-size: 14px;
-            margin: 0 0 12px;
-        }
+    .button {
+      display: inline-block;
+      background: #345b3e;
+      color: white;
+      text-decoration: none;
+      border: none;
+      border-radius: 8px;
+      padding: 16px 30px;
+      font-size: 16px;
+      cursor: pointer;
+      font-family: inherit;
+    }
 
-        h2 {
-            font-size: 30px;
-            line-height: 1.2;
-            margin: 0 0 14px;
-            letter-spacing: -0.6px;
-        }
+    .button:hover {
+      background: #27482f;
+    }
 
-        .description {
-            color: #596579;
-            line-height: 1.65;
-            margin: 0 0 24px;
-        }
+    section {
+      padding: 96px 0;
+    }
 
-        .price {
-            font-size: 32px;
-            font-weight: 750;
-            margin: 0 0 20px;
-        }
+    .description {
+      color: #6a7368;
+      max-width: 650px;
+      margin-bottom: 40px;
+    }
 
-        button {
-            appearance: none;
-            border: 0;
-            border-radius: 10px;
-            background: #245cda;
-            color: white;
-            padding: 15px 24px;
-            font: inherit;
-            font-weight: 650;
-            cursor: pointer;
-            width: 100%;
-            max-width: 320px;
-        }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
 
-        button:hover {
-            background: #194dc2;
-        }
+    .product {
+      background: #fff;
+      border: 1px solid #e4e7e1;
+      border-radius: 14px;
+      overflow: hidden;
+    }
 
-        button:active {
-            transform: translateY(1px);
-        }
+    .product-image {
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-        button:focus-visible {
-            outline: 3px solid #183b91;
-            outline-offset: 4px;
-        }
+    .product-image svg {
+      width: 130px;
+      height: 130px;
+    }
 
-        footer {
-            text-align: center;
-            color: #596579;
-            font-size: 13px;
-            padding: 12px 24px 32px;
-        }
+    .product-info {
+      padding: 24px;
+    }
 
-        @media (max-width: 680px) {
-            main {
-                padding-top: 30px;
-            }
+    .product-info h3 {
+      font-size: 20px;
+      margin: 0 0 8px;
+    }
 
-            .product {
-                grid-template-columns: 1fr;
-                gap: 24px;
-                padding: 20px;
-            }
+    .product-info p {
+      color: #777e74;
+      margin: 0 0 16px;
+      font-size: 15px;
+    }
 
-            .product-image {
-                min-height: 290px;
-            }
+    .price {
+      font-size: 22px;
+      font-weight: bold;
+    }
 
-            h1 {
-                font-size: 30px;
-            }
+    .benefits {
+      background: #e8ede4;
+    }
 
-            h2 {
-                font-size: 25px;
-            }
+    .benefit {
+      padding: 32px;
+      background: #f7f8f5;
+      border-radius: 14px;
+    }
 
-            button {
-                max-width: none;
-            }
-        }
-    </style>
+    .benefit-number {
+      color: #527b53;
+      font-size: 36px;
+      font-weight: bold;
+    }
 
+    .benefit h3 {
+      font-size: 21px;
+      margin: 10px 0;
+    }
+
+    .about {
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+    }
+
+    .about p {
+      max-width: 750px;
+      color: #626c60;
+      font-size: 18px;
+    }
+
+    .newsletter {
+      background: #345b3e;
+      color: #fff;
+      text-align: center;
+      padding: 110px 24px;
+    }
+
+    .newsletter p {
+      color: #d8e5d7;
+      max-width: 550px;
+      margin: 0 auto 30px;
+    }
+
+    .newsletter .button {
+      color: #345b3e;
+      background: white;
+    }
+
+    .newsletter .button:hover {
+      background: #e1ebdf;
+    }
+
+    footer {
+      background: #202a22;
+      color: #d5ddd3;
+      padding: 56px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    footer a {
+      color: #d5ddd3;
+      text-decoration: none;
+    }
+
+    footer p {
+      color: #9da99c;
+      font-size: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      section {
+        padding: 64px 0;
+      }
+
+      .container {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-    <header>
-        <div class="header-inner">
-            <div class="brand">Книжная полка</div>
-            <div class="nav">Каталог</div>
-        </div>
-    </header>
+  <header>
+    <div class="container header-inner">
+      <div class="logo">NORD</div>
+      <nav>
+        <a href="#catalog">Каталог</a>
+        <a href="#benefits">Доставка</a>
+        <a href="#about">О нас</a>
+        <a href="#newsletter">Рассылка</a>
+      </nav>
+    </div>
+  </header>
 
-    <main>
-        <h1>Каталог</h1>
-        <p class="intro">Книги о дизайне и творчестве</p>
+  <main>
 
-        <article class="product">
+    <section class="hero">
+      <div class="container hero-content">
+        <h1>Создайте уют в своём доме</h1>
+        <p>
+          Текстиль, посуда, освещение и предметы
+          интерьера для комфортной повседневной жизни.
+        </p>
+        <a class="button" href="#catalog">
+          Смотреть каталог
+        </a>
+      </div>
+    </section>
 
-            <div class="product-image">
-                <div class="book" role="img" aria-label="Обложка книги «Дизайн на каждый день»">
+    <section id="catalog">
+      <div class="container">
+        <h2>Популярные товары</h2>
+        <p class="description">
+          Подборка предметов для дома в природных
+          оттенках и лаконичном скандинавском стиле.
+        </p>
 
-                    <small>Дизайн и творчество</small>
+        <div class="grid">
 
-                    <strong>
-                        Дизайн<br>
-                        на каждый<br>
-                        день
-                    </strong>
-
-                    <svg class="book-art" viewBox="0 0 140 70" aria-hidden="true">
-                        <circle cx="35" cy="35" r="29" fill="#9fbfe8"/>
-                        <rect x="53" y="6" width="58" height="58" rx="8" fill="#eac58b"/>
-                        <path d="M94 64 L123 6 L140 64 Z" fill="#fff"/>
-                    </svg>
-
-                </div>
+          <article class="product">
+            <div class="product-image" style="background:#e5e9dd">
+              <svg viewBox="0 0 120 120">
+                <path d="M43 12 H77 L73 38 Q100 58 89 99 Q60 115 31 99 Q20 58 47 38 Z"
+                      fill="#8b9b80"/>
+                <ellipse cx="60" cy="12" rx="17" ry="5" fill="#65785c"/>
+              </svg>
             </div>
-
             <div class="product-info">
-
-                <p class="category">Книги · Дизайн</p>
-
-                <h2>Дизайн на каждый день</h2>
-
-                <p class="description">
-                    Книга о композиции, цвете и визуальном мышлении.
-                    Для тех, кто хочет лучше понимать дизайн и
-                    применять его принципы в повседневной жизни.
-                </p>
-
-                <p class="price">1 490 ₽</p>
-
-                <!-- В ходе урока добавляем к кнопке атрибут onclick. -->
-
-<button onclick="ak_pixel_push('add_to_cart', 1490)">
-    Добавить в корзину
-</button>
-
+              <h3>Керамическая ваза</h3>
+              <p>Матовая поверхность, 24 см</p>
+              <span class="price">1 490 ₽</span>
             </div>
+          </article>
 
-        </article>
-    </main>
+          <article class="product">
+            <div class="product-image" style="background:#e9dfd4">
+              <svg viewBox="0 0 120 120">
+                <rect x="17" y="24" width="86" height="72" rx="18" fill="#b69d86"/>
+                <rect x="24" y="31" width="72" height="58" rx="13"
+                      fill="none" stroke="#dac8b5" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="product-info">
+              <h3>Декоративная подушка</h3>
+              <p>Хлопок, 45 × 45 см</p>
+              <span class="price">1 290 ₽</span>
+            </div>
+          </article>
 
-    <footer>Интернет-магазин</footer>
-    
-    
+          <article class="product">
+            <div class="product-image" style="background:#e5e6dc">
+              <svg viewBox="0 0 120 120">
+                <path d="M36 15 H84 L103 67 H17 Z" fill="#acb29c"/>
+                <rect x="57" y="67" width="6" height="37" fill="#656b59"/>
+                <rect x="35" y="104" width="50" height="5" rx="2" fill="#656b59"/>
+              </svg>
+            </div>
+            <div class="product-info">
+              <h3>Настольная лампа</h3>
+              <p>Тёплый рассеянный свет</p>
+              <span class="price">3 990 ₽</span>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-image" style="background:#e2e8e4">
+              <svg viewBox="0 0 120 120">
+                <path d="M21 32 H83 V72 Q83 96 52 96 Q21 96 21 72 Z"
+                      fill="#839c90"/>
+                <path d="M83 43 Q111 37 108 62 Q106 80 83 77"
+                      fill="none" stroke="#839c90" stroke-width="9"/>
+                <ellipse cx="52" cy="32" rx="31" ry="7" fill="#607b6e"/>
+              </svg>
+            </div>
+            <div class="product-info">
+              <h3>Керамическая кружка</h3>
+              <p>350 мл, ручная глазуровка</p>
+              <span class="price">790 ₽</span>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-image" style="background:#e9e4da">
+              <svg viewBox="0 0 120 120">
+                <rect x="27" y="17" width="70" height="85" rx="5" fill="#b9ac92"/>
+                <path d="M35 17 V102 M47 17 V102 M59 17 V102 M71 17 V102 M83 17 V102"
+                      stroke="#d7ccb7" stroke-width="3"/>
+                <path d="M27 29 H97 M27 44 H97 M27 59 H97 M27 74 H97 M27 89 H97"
+                      stroke="#a3977e" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="product-info">
+              <h3>Мягкий плед</h3>
+              <p>140 × 200 см, песочный</p>
+              <span class="price">2 490 ₽</span>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-image" style="background:#e8e6e1">
+              <svg viewBox="0 0 120 120">
+                <rect x="32" y="39" width="56" height="65" rx="7" fill="#c2b9a7"/>
+                <ellipse cx="60" cy="39" rx="28" ry="7" fill="#e1d8c6"/>
+                <path d="M60 7 Q80 24 60 33 Q44 25 60 7" fill="#d39d58"/>
+                <path d="M60 28 V39" stroke="#665945" stroke-width="3"/>
+              </svg>
+            </div>
+            <div class="product-info">
+              <h3>Ароматическая свеча</h3>
+              <p>Сандал и кедр, 200 г</p>
+              <span class="price">990 ₽</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits" id="benefits">
+      <div class="container">
+        <h2>Покупать в Nord удобно</h2>
+
+        <div class="grid">
+          <div class="benefit">
+            <div class="benefit-number">01</div>
+            <h3>Бесплатная доставка</h3>
+            <p>Для заказов на сумму от 5 000 рублей.</p>
+          </div>
+
+          <div class="benefit">
+            <div class="benefit-number">02</div>
+            <h3>Возврат в течение 30 дней</h3>
+            <p>Если товар не подошёл, его можно вернуть.</p>
+          </div>
+
+          <div class="benefit">
+            <div class="benefit-number">03</div>
+            <h3>Бережная упаковка</h3>
+            <p>Каждый заказ тщательно упаковывается перед отправкой.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container">
+        <h2>О магазине Nord</h2>
+        <p>
+          Мы собираем коллекции товаров для дома,
+          вдохновлённые скандинавским дизайном.
+          Натуральные материалы, спокойные оттенки
+          и простые формы легко вписываются
+          в современный интерьер.
+        </p>
+        <p>
+          В нашем каталоге представлены предметы
+          для гостиной, спальни, кухни и рабочего
+          пространства. Коллекции регулярно пополняются.
+        </p>
+      </div>
+    </section>
+
+    <section class="newsletter" id="newsletter">
+      <h2>Будьте в курсе новинок</h2>
+      <p>
+        Подпишитесь на рассылку, чтобы узнавать
+        о новых коллекциях, специальных предложениях
+        и сезонных скидках.
+      </p>
+
+      <button class="button" id="subscribe-button">
+        Подписаться на рассылку
+      </button>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="logo">NORD</div>
+        <p>Товары для дома и интерьера</p>
+      </div>
+
+      <div>
+        <h3>Покупателям</h3>
+        <a href="#catalog">Каталог</a><br>
+        <a href="#benefits">Доставка и возврат</a><br>
+        <a href="#about">О магазине</a>
+      </div>
+
+      <div>
+        <h3>Контакты</h3>
+        <p>Ежедневно с 9:00 до 20:00</p>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
